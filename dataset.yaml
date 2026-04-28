@@ -1,0 +1,7 @@
+names:
+- maca
+- garrafa
+nc: 2
+test: /content/drive/MyDrive/dataset_yolo/test/images
+train: /content/drive/MyDrive/dataset_yolo/train/images
+val: /content/drive/MyDrive/dataset_yolo/val/images

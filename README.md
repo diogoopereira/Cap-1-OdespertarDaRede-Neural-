@@ -4,9 +4,9 @@
 
 <br>
 
-# Sistema de Recomendação de Culturas Agrícolas
+# Visao Computacional com YOLOv5 - Deteccao de Macas e Garrafas
 
-## Capítulo 10 - A primeira técnica de aprendizado de máquina
+## Capitulo 1 - O Despertar da Rede Neural
 
 ### 👨‍🎓 Integrantes:
 - Diogo Ferreira Pereira 
@@ -24,209 +24,58 @@
 
 ## 📜 Descrição
 
-O projeto **FarmTech Solutions** consiste no desenvolvimento de uma solução baseada em Machine Learning para prever o rendimento de safras agrícolas de uma fazenda de médio porte (200 hectares). Com base em variáveis climáticas e de solo (como temperatura, precipitação e umidade), o objetivo principal é fornecer projeções precisas que auxiliem na tomada de decisão dos agricultores.
+O projeto explora diferentes abordagens de **visão computacional** para detecção e classificação de **maçãs** e **garrafas**, utilizando um dataset customizado com 80 imagens rotuladas no formato YOLO (via [MakeSense.ai](https://www.makesense.ai/)).
 
-Durante esta fase (Fase 5), o projeto foca em:
-1. **Análise Exploratória de Dados (EDA):** Compreensão da correlação entre o clima e o rendimento da safra.
-2. **Clusterização e Detecção de Outliers:** Agrupamento de perfis climáticos similares utilizando *K-Means* e identificação de anomalias com *Isolation Forest*.
-3. **Modelagem Preditiva:** Criação e avaliação de cinco diferentes algoritmos de regressão (Regressão Múltipla Linear, Árvore de Decisão, Random Forest, Gradient Boosting e SVR) para estimar o rendimento das culturas, sendo avaliados por métricas como RMSE, MAE e R².
+### Entrega 1 — YOLO Customizada
+YOLOv5 fine-tuned no dataset customizado com duas simulações de treinamento (**30** e **60 épocas**) para comparar acurácia, erro e desempenho. Melhor resultado: mAP@0.5 = 80.76% com 60 épocas.
+
+### Entrega 2 — Comparação de Abordagens
+Comparação de três abordagens aplicadas ao mesmo dataset:
+
+| Abordagem | Acurácia/mAP | Tempo Treinamento | Tempo Inferência |
+|---|---|---|---|
+| **YOLO Customizada** (fine-tuned) | mAP@0.5 = 80.76% | ~240s (GPU) | ~262ms/img |
+| **YOLO Padrão** (COCO, sem fine-tuning) | 62.5% | 0s | ~3825ms/img |
+| **CNN do Zero** (PyTorch) | 87.5% | 272s (CPU) | ~49.8ms/img |
+
+Todo o projeto foi executado no **Google Colab**.
 
 
 ## 📁 Estrutura de pastas
 
-Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
-
-- <b>.github</b>: Nesta pasta ficarão os arquivos de configuração específicos do GitHub que ajudam a gerenciar e automatizar processos no repositório.
-
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto ao longo das 7 fases.
-
-- <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
+```
+├── DiogoPereira_rm568326__pbl_fase6.ipynb            # Notebook Entrega 1 (YOLO customizada)
+├── DiogoPereira_rm568326__pbl_fase6_entrega2.ipynb   # Notebook Entrega 2 (YOLO padrao + CNN do zero)
+├── train/
+│   ├── images/   (32 maçãs + 32 garrafas = 64 imagens)
+│   └── labels/   (anotações no formato YOLO)
+├── val/
+│   ├── images/   (4 maçãs + 4 garrafas = 8 imagens)
+│   └── labels/
+├── test/
+│   ├── images/   (4 maçãs + 4 garrafas = 8 imagens)
+│   └── labels/
+└── README.md
+```
 
 ## 🔧 Como executar o código
 
-### Pré-requisitos
-Para executar este projeto, você precisará ter o Python 3.9+ instalado em sua máquina. A execução foi elaborada principalmente via [Jupyter Notebook](https://jupyter.org/).
+Os notebooks foram desenvolvidos para execução no **Google Colab**.
 
-As principais bibliotecas utilizadas são:
-- `pandas` e `numpy` para manipulação de dados
-- `matplotlib` e `seaborn` para visualização gráfica
-- `scikit-learn` para modelagem de Machine Learning
+1. Faça upload das pastas `train/`, `val/` e `test/` para o seu Google Drive no caminho `My Drive/dataset_yolo/`.
+2. Abra o notebook desejado no [Google Colab](https://colab.research.google.com/) e execute as células sequencialmente.
 
-### Passo a passo para execução (Fase 5)
-1. **Clone o repositório** para a sua máquina local:
-   ```bash
-   git clone <url-do-repositorio>
-   ```
-2. **Acesse a pasta do projeto**:
-   ```bash
-   cd src
-   ```
-3. **Instale as dependências** do projeto baseadas no arquivo de requisitos:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Execute o Jupyter Notebook**:
-   ```bash
-   jupyter notebook DiogoPereira_rm568326__pbl_fase4.ipynb
-   ```
-5. No navegador, execute as células sequencialmente para visualizar a análise exploratória, a clusterização e os resultados dos algoritmos preditivos.
+### Entrega 1 — `DiogoPereira_rm568326__pbl_fase6.ipynb`
+- Clona o YOLOv5 e instala dependências
+- Treina o modelo com **30 épocas** e depois com **60 épocas**
+- Exibe métricas comparativas (mAP, Precision, Recall, Box Loss)
+- Executa detecção em imagens de teste inéditas
 
-### 📹 Demonstração em Vídeo
-
-Abaixo, apresentamos o vídeo demonstrando a análise exploratória feita e os algoritmos treinados:
-
-🔗 **[https://youtu.be/NQDr2j4NdHI]**
-
-
-## Entrega 2: Estimativa de Custos na AWS
-
-### 1. Comparativo de Custos: Virgínia do Norte (EUA) vs. São Paulo (BR)
-
-O objetivo desta etapa foi estimar os custos (modelo *On-Demand* com 100% de utilização) de uma instância Amazon EC2 Linux para hospedar uma API de dados de sensores e executar modelos de Machine Learning.
-
-**Configurações da Máquina Utilizada na Estimativa:**
-* **Sistema Operacional:** Linux
-* **vCPUs:** 2
-* **Memória:** 1 GiB
-* **Rede:** Até 5 Gigabit
-* **Armazenamento (EBS):** 50 GB 
-
-Utilizando a Calculadora de Preços da AWS, obtivemos o seguinte comparativo mensal:
-
-| Região AWS | Custo Mensal Estimado (USD) |
-| :--- | :--- |
-| **US East (N. Virginia)** | **$ 8,63** |
-| **US East (Ohio)** | **$ 8,63** |
-| **South America (São Paulo)** | **$ 15,78** |
-
-
-**Qual a solução mais barata?**
-Considerando estritamente o fator financeiro, a solução mais barata para as configurações solicitadas é hospedar a infraestrutura na região **US East (N. Virginia)**, custando praticamente a metade do valor cobrado na região brasileira.
-
->  **![WhatsApp Image 2026-03-18 at 15 54 14](https://github.com/user-attachments/assets/7d7e41e7-456c-40a9-a0ed-aa0f71adc821)
-**
-
-
-### 2. Escolha de Arquitetura com Restrições (Latência e Legislação)
-
-**Cenário:** Necessidade de acesso rápido aos dados (baixa latência) e restrições legais para armazenamento de dados no exterior.
-
-**Qual opção escolher e justificativa:**
-Diante deste cenário, a opção escolhida é a região **South America (São Paulo)**, mesmo com o custo mensal superior ($15,78 contra$ 8,63). 
-
-**Justificativa:**
-1.  **Baixa Latência (Acesso Rápido):** A proximidade física dos servidores (localizados no Brasil) com os sensores e os usuários finais da aplicação garante um tempo de resposta (latência) significativamente menor durante a transmissão dos dados, atendendo ao requisito de "acessar rapidamente".
-2.  **Soberania de Dados (Restrição Legal):** Ao manter a instância e o volume EBS na região de São Paulo, garantimos que os dados gerados e processados não ultrapassem as fronteiras do país. Isso assegura a conformidade com as legislações vigentes de proteção e armazenamento de dados locais, evitando sanções legais decorrentes do envio de informações restritas para o exterior.
-
----
-
-### 📹 Demonstração em Vídeo
-
-Abaixo, apresentamos o vídeo demonstrando o uso da calculadora da AWS e a justificativa das escolhas arquiteturais detalhadas acima:
-
-🔗 **[ https://youtu.be/HPIs9ebN3Zc ]**
-
-
-## 🚀 Ir Além — Sistema de Coleta e Comunicação de Dados Usando ESP32 Integrado ao Wi-Fi
-
-### Objetivo
-
-Desenvolver um sistema IoT utilizando um ESP32 com comunicação Wi-Fi para coleta de dados ambientais via sensores, enviando as leituras em tempo real para o broker MQTT da plataforma **Ubidots**, onde os dados são visualizados em um dashboard interativo.
-
-### Sensores Utilizados e Justificativa
-
-| Sensor | Grandeza Medida | Justificativa |
-|---|---|---|
-| **DHT22** | Temperatura e Umidade do Ar | Monitorar as condições climáticas é essencial para a agricultura. A temperatura e a umidade do ar influenciam diretamente no desenvolvimento das culturas, na propagação de pragas e doenças, e na definição dos períodos ideais de plantio e colheita. |
-| **Sensor de Umidade do Solo (Capacitivo)** | Umidade do Solo | A umidade do solo é o fator mais crítico para a irrigação. Monitorá-la permite otimizar o uso da água, evitando desperdício por irrigação excessiva ou perda de produtividade por falta de água. |
-
-A escolha desses dois sensores está diretamente alinhada às soluções da **FarmTech Solutions**, que busca utilizar dados climáticos e de solo para prever o rendimento das safras e auxiliar na tomada de decisão dos agricultores. Os dados coletados (temperatura, umidade do ar e umidade do solo) são as mesmas variáveis utilizadas no modelo preditivo de Machine Learning desenvolvido nas fases anteriores do projeto.
-
-### Arquitetura do Sistema
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        ESP32 (Wokwi)                            │
-│                                                                 │
-│   ┌───────────┐    ┌──────────────────────┐                     │
-│   │  DHT22    │    │  Sensor Umidade Solo │                     │
-│   │ (GPIO 15) │    │     (GPIO 34)        │                     │
-│   └─────┬─────┘    └──────────┬───────────┘                     │
-│         │                     │                                 │
-│         └──────────┬──────────┘                                 │
-│                    │                                            │
-│              Leitura dos Sensores                               │
-│              (temperatura, umidade ar, umidade solo)            │
-│                    │                                            │
-│              ┌─────▼─────┐                                      │
-│              │   Wi-Fi   │                                      │
-│              └─────┬─────┘                                      │
-└────────────────────┼────────────────────────────────────────────┘
-                     │
-                     │ MQTT (porta 1883)
-                     │ Tópico: /v1.6/devices/esp32-farmtech
-                     │ Payload JSON:
-                     │ {
-                     │   "temperatura": 25.3,
-                     │   "umidade_ar": 60.5,
-                     │   "umidade_solo": 45
-                     │ }
-                     ▼
-          ┌─────────────────────┐
-          │      Ubidots        │
-          │  (Broker MQTT)      │
-          │                     │
-          │  ┌───────────────┐  │
-          │  │   Dashboard   │  │
-          │  │  - Gráficos   │  │
-          │  │  - Histórico  │  │
-          │  │  - Alertas    │  │
-          │  └───────────────┘  │
-          └─────────────────────┘
-```
-
-### Tecnologias Utilizadas
-
-| Tecnologia | Uso |
-|---|---|
-| **ESP32** | Microcontrolador com Wi-Fi integrado |
-| **C/C++ (Arduino)** | Linguagem de programação do firmware |
-| **Wi-Fi (IEEE 802.11)** | Comunicação sem fio |
-| **MQTT** | Protocolo de mensageria leve para IoT |
-| **Ubidots** | Plataforma IoT para recebimento e visualização dos dados |
-| **Wokwi** | Simulador online para prototipagem do circuito |
-
-### Fluxo de Funcionamento
-
-1. O ESP32 conecta-se à rede Wi-Fi configurada.
-2. Estabelece conexão com o broker MQTT da Ubidots usando token de autenticação.
-3. A cada **5 segundos**, realiza a leitura dos sensores:
-   - **DHT22**: temperatura (°C) e umidade relativa do ar (%).
-   - **Sensor capacitivo de solo**: umidade do solo (0-100%), mapeada a partir da leitura analógica (0-4095).
-4. Os dados são formatados em JSON e publicados no tópico MQTT `/v1.6/devices/esp32-farmtech`.
-5. A plataforma Ubidots recebe os dados e os exibe em um dashboard com gráficos em tempo real.
-
-### Código-Fonte
-
-O código do firmware está disponível em [`src/sketch.ino`](src/sketch.ino).
-
-### Como Simular no Wokwi
-
-1. Acesse [wokwi.com](https://wokwi.com/).
-2. Crie um novo projeto com **ESP32**.
-3. Adicione os componentes:
-   - **DHT22** conectado ao GPIO 15
-   - **Potenciômetro** (simulando sensor de umidade do solo) conectado ao GPIO 34
-4. Copie o código de `src/sketch.ino` para o editor.
-5. Adicione as bibliotecas `DHT sensor library`, `PubSubClient` e `WiFi` no `libraries.txt`.
-6. Execute a simulação.
-7. Verifique o dashboard disponível em: [https://stem.ubidots.com/app/dashboards/public/dashboard/0VAB03JPGWwuHLjdA7VZ8xRuI9MTc6qN?navbar=true&contextbar=false&layersBar=false]
-
-### 📹 Demonstração em Vídeo
-
-Abaixo, apresentamos o vídeo demonstrando o funcionamento do código:
-
-🔗 **[https://youtu.be/-Q687rORU9s]**
+### Entrega 2 — `DiogoPereira_rm568326__pbl_fase6_entrega2.ipynb`
+- Aplica a YOLO padrão (pré-treinada no COCO) sem fine-tuning
+- Treina uma CNN do zero para classificação binária (maçã vs garrafa)
+- Compara as três abordagens em precisão, tempo de treinamento e tempo de inferência
+- Inclui avaliação crítica com tabela e gráficos comparativos
 
 ## 📋 Licença
 

@@ -60,22 +60,48 @@ Todo o projeto foi executado no **Google Colab**.
 
 ## 🔧 Como executar o código
 
-Os notebooks foram desenvolvidos para execução no **Google Colab**.
+Os notebooks foram desenvolvidos para execução no **Google Colab**. Siga os passos abaixo:
 
-1. Faça upload das pastas `train/`, `val/` e `test/` para o seu Google Drive no caminho `My Drive/dataset_yolo/`.
-2. Abra o notebook desejado no [Google Colab](https://colab.research.google.com/) e execute as células sequencialmente.
+### Pre-requisitos
+
+1. Ter uma conta Google com acesso ao [Google Colab](https://colab.research.google.com/) e ao Google Drive.
+2. Fazer upload das pastas `train/`, `val/` e `test/` (com suas subpastas `images/` e `labels/`) para o seu Google Drive, no caminho:
+   ```
+   My Drive/dataset_yolo/
+   ├── train/
+   │   ├── images/
+   │   └── labels/
+   ├── val/
+   │   ├── images/
+   │   └── labels/
+   └── test/
+       ├── images/
+       └── labels/
+   ```
 
 ### Entrega 1 — `DiogoPereira_rm568326__pbl_fase6.ipynb`
-- Clona o YOLOv5 e instala dependências
-- Treina o modelo com **30 épocas** e depois com **60 épocas**
-- Exibe métricas comparativas (mAP, Precision, Recall, Box Loss)
-- Executa detecção em imagens de teste inéditas
+
+1. Abra o notebook no Google Colab.
+2. Na primeira celula, autorize o acesso ao Google Drive (sera solicitado automaticamente).
+3. Execute todas as celulas sequencialmente. O notebook ira:
+   - Clonar o repositorio do YOLOv5 e instalar as dependencias (`torch`, `opencv`, `ultralytics`, etc.)
+   - Criar o arquivo de configuracao `dataset.yaml` apontando para o dataset no Drive
+   - Treinar o modelo YOLOv5s com **30 epocas** (Simulacao 1) e **60 epocas** (Simulacao 2)
+   - Gerar graficos de metricas (mAP, Precision, Recall, Box Loss), matrizes de confusao e curvas F1/PR
+   - Executar deteccao nas 8 imagens de teste ineditas e exibir os resultados com bounding boxes
 
 ### Entrega 2 — `DiogoPereira_rm568326__pbl_fase6_entrega2.ipynb`
-- Aplica a YOLO padrão (pré-treinada no COCO) sem fine-tuning
-- Treina uma CNN do zero para classificação binária (maçã vs garrafa)
-- Compara as três abordagens em precisão, tempo de treinamento e tempo de inferência
-- Inclui avaliação crítica com tabela e gráficos comparativos
+
+1. Abra o notebook no Google Colab.
+2. Autorize o acesso ao Google Drive e execute todas as celulas sequencialmente. O notebook ira:
+   - **YOLO Padrao (COCO):** Aplicar o modelo YOLOv5s pre-treinado no dataset COCO (80 classes) diretamente nas imagens de teste, sem nenhum fine-tuning. Avalia se as classes `apple` e `bottle` do COCO sao suficientes para o nosso dominio
+   - **CNN do Zero:** Construir e treinar uma rede neural convolucional (4 camadas convolucionais + classificador) do zero com PyTorch para classificacao binaria (maca vs garrafa). Inclui data augmentation, curvas de treinamento e matriz de confusao
+   - **Comparacao Final:** Gerar tabela e graficos comparando as tres abordagens (YOLO customizada, YOLO padrao e CNN) em termos de:
+     - Facilidade de uso/integracao
+     - Precisao do modelo
+     - Tempo de treinamento/customizacao
+     - Tempo de inferencia (predicao)
+   - **Avaliacao Critica:** Celulas markdown com analise detalhada dos resultados, pontos fortes e limitacoes de cada abordagem
 
 ## 📋 Licença
 

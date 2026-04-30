@@ -103,7 +103,7 @@ Os notebooks foram desenvolvidos para execução no **Google Colab**. Siga os pa
      - Tempo de inferencia (predicao)
    - **Avaliacao Critica:** Celulas markdown com analise detalhada dos resultados, pontos fortes e limitacoes de cada abordagem
 
-## Vídeos
+## 📽️ Vídeos
 
    - Cap 1 - Parte 1 (https://youtu.be/sfgToSedXg8)
    - Cap 1 - Parte 2 (https://youtu.be/dKxYxkJNmts)
